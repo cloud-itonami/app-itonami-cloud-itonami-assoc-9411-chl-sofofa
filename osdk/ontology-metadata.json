@@ -1,0 +1,2364 @@
+{
+  "actionTypes": {
+    "issue-compliance-obligation": {
+      "apiName": "issue-compliance-obligation",
+      "description": "Creates a compliance obligation derived from an existing industry rule and assigns it to a member.",
+      "displayName": "Issue Compliance Obligation",
+      "operations": [
+        {
+          "objectTypeApiName": "ComplianceObligation",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "deadlineDays": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "DeadlineDays",
+          "required": true,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "isMandatory": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsMandatory",
+          "required": false,
+          "typeClasses": []
+        },
+        "memberId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "MemberId",
+          "required": false,
+          "typeClasses": []
+        },
+        "obligationDescription": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ObligationDescription",
+          "required": true,
+          "typeClasses": []
+        },
+        "obligationId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ObligationId",
+          "required": true,
+          "typeClasses": []
+        },
+        "penaltyAmountMclp": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "PenaltyAmountMclp",
+          "required": true,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.issue-compliance-obligation",
+      "status": "ACTIVE"
+    },
+    "publish-industry-rule": {
+      "apiName": "publish-industry-rule",
+      "description": "Publishes a new self-regulatory rule into the SOFOFA catalog and creates an audit ledger entry.",
+      "displayName": "Publish Industry Rule",
+      "operations": [
+        {
+          "objectTypeApiName": "IndustryRule",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "effectiveDate": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "EffectiveDate",
+          "required": true,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "isActive": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsActive",
+          "required": false,
+          "typeClasses": []
+        },
+        "obligationId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ObligationId",
+          "required": false,
+          "typeClasses": []
+        },
+        "revisionCount": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "RevisionCount",
+          "required": false,
+          "typeClasses": []
+        },
+        "ruleCategory": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RuleCategory",
+          "required": true,
+          "typeClasses": []
+        },
+        "ruleId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RuleId",
+          "required": true,
+          "typeClasses": []
+        },
+        "ruleTitle": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RuleTitle",
+          "required": true,
+          "typeClasses": []
+        },
+        "sectorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SectorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.publish-industry-rule",
+      "status": "ACTIVE"
+    },
+    "record-enforcement-action": {
+      "apiName": "record-enforcement-action",
+      "description": "Logs a compliance violation or sanction against a member organization and appends to the audit ledger.",
+      "displayName": "Record Enforcement Action",
+      "operations": [
+        {
+          "objectTypeApiName": "EnforcementRecord",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "enforcementId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EnforcementId",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "isResolved": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsResolved",
+          "required": false,
+          "typeClasses": []
+        },
+        "memberId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "MemberId",
+          "required": false,
+          "typeClasses": []
+        },
+        "occurredAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "OccurredAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "resolvedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "ResolvedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "sanctionLevel": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SanctionLevel",
+          "required": true,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        },
+        "violationType": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ViolationType",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.record-enforcement-action",
+      "status": "ACTIVE"
+    },
+    "register-member-organization": {
+      "apiName": "register-member-organization",
+      "description": "Registers a new member organization in SOFOFA and links it to its regulatory sector.",
+      "displayName": "Register Member Organization",
+      "operations": [
+        {
+          "objectTypeApiName": "MemberOrganization",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "annualRevenueMclp": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "AnnualRevenueMclp",
+          "required": false,
+          "typeClasses": []
+        },
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "joinedDate": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "JoinedDate",
+          "required": false,
+          "typeClasses": []
+        },
+        "legalName": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "LegalName",
+          "required": true,
+          "typeClasses": []
+        },
+        "memberId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "MemberId",
+          "required": true,
+          "typeClasses": []
+        },
+        "membershipTier": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "MembershipTier",
+          "required": true,
+          "typeClasses": []
+        },
+        "rutNumber": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RutNumber",
+          "required": true,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.register-member-organization",
+      "status": "ACTIVE"
+    },
+    "resolve-enforcement-action": {
+      "apiName": "resolve-enforcement-action",
+      "description": "Marks an enforcement record as resolved and records the resolution timestamp.",
+      "displayName": "Resolve Enforcement Action",
+      "operations": [
+        {
+          "objectTypeApiName": "EnforcementRecord",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "enforcementId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EnforcementId",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "isResolved": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsResolved",
+          "required": false,
+          "typeClasses": []
+        },
+        "memberId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "MemberId",
+          "required": false,
+          "typeClasses": []
+        },
+        "occurredAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "OccurredAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "resolvedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "ResolvedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "sanctionLevel": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SanctionLevel",
+          "required": true,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        },
+        "violationType": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ViolationType",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.resolve-enforcement-action",
+      "status": "ACTIVE"
+    },
+    "update-sector-rule-count": {
+      "apiName": "update-sector-rule-count",
+      "description": "Recalculates the active rule count for a regulatory sector after rule publication or retirement.",
+      "displayName": "Update Sector Rule Count",
+      "operations": [
+        {
+          "objectTypeApiName": "RegulatorySector",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "activeRuleCount": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "ActiveRuleCount",
+          "required": false,
+          "typeClasses": []
+        },
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "isicCode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "IsicCode",
+          "required": true,
+          "typeClasses": []
+        },
+        "memberCount": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "MemberCount",
+          "required": true,
+          "typeClasses": []
+        },
+        "sectorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SectorId",
+          "required": true,
+          "typeClasses": []
+        },
+        "sectorName": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SectorName",
+          "required": true,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.update-sector-rule-count",
+      "status": "ACTIVE"
+    }
+  },
+  "actionTypesFullMetadata": {},
+  "interfaceTypes": {
+    "DomainGovernedArtifact": {
+      "allExtendsInterfaces": [],
+      "allLinks": {},
+      "allProperties": {
+        "egressPermitted": {
+          "apiName": "egressPermitted",
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
+          "displayName": "Egress Permitted",
+          "required": false,
+          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "typeClasses": []
+        },
+        "executionMode": {
+          "apiName": "executionMode",
+          "dataType": {
+            "type": "string"
+          },
+          "description": "Palantir OSDK governed execution mode.",
+          "displayName": "Execution Mode",
+          "required": false,
+          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "typeClasses": []
+        },
+        "governanceStatus": {
+          "apiName": "governanceStatus",
+          "dataType": {
+            "type": "string"
+          },
+          "description": "Fail-closed OSDK governance state.",
+          "displayName": "Governance Status",
+          "required": false,
+          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "apiName": "validationDigest",
+          "dataType": {
+            "type": "string"
+          },
+          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+          "displayName": "Validation Digest",
+          "required": false,
+          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "typeClasses": []
+        }
+      },
+      "allPropertiesV2": {},
+      "apiName": "DomainGovernedArtifact",
+      "description": "Common governed interface for cloud-itonami/app-itonami-cloud-itonami-assoc-9411-chl-sofofa under ADR-2608130100 and ADR-0093.",
+      "displayName": "DomainGovernedArtifact",
+      "extendsInterfaces": [],
+      "implementedByObjectTypes": [],
+      "links": {},
+      "properties": {
+        "egressPermitted": {
+          "apiName": "egressPermitted",
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
+          "displayName": "Egress Permitted",
+          "required": false,
+          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "typeClasses": []
+        },
+        "executionMode": {
+          "apiName": "executionMode",
+          "dataType": {
+            "type": "string"
+          },
+          "description": "Palantir OSDK governed execution mode.",
+          "displayName": "Execution Mode",
+          "required": false,
+          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "typeClasses": []
+        },
+        "governanceStatus": {
+          "apiName": "governanceStatus",
+          "dataType": {
+            "type": "string"
+          },
+          "description": "Fail-closed OSDK governance state.",
+          "displayName": "Governance Status",
+          "required": false,
+          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "apiName": "validationDigest",
+          "dataType": {
+            "type": "string"
+          },
+          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+          "displayName": "Validation Digest",
+          "required": false,
+          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "typeClasses": []
+        }
+      },
+      "propertiesV2": {},
+      "rid": "ri.interface.DomainGovernedArtifact"
+    }
+  },
+  "objectTypes": {
+    "AuditLedgerEntry": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {
+        "DomainGovernedArtifact": {
+          "actionTypes": {},
+          "links": {},
+          "properties": {},
+          "propertiesV2": {}
+        }
+      },
+      "linkTypes": [
+        {
+          "apiName": "enforcement",
+          "cardinality": "ONE",
+          "displayName": "enforcement",
+          "foreignKeyPropertyApiName": "enforcementId",
+          "linkTypeRid": "ri.EnforcementRecord.enforcement-logged-in-ledger.AuditLedgerEntry",
+          "objectTypeApiName": "EnforcementRecord",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "AuditLedgerEntry",
+        "datasources": [],
+        "description": "An immutable, append-only record in the audit ledger capturing state transitions and governance decisions.",
+        "displayName": "Audit Ledger Entry",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "ledgerEntryId",
+        "properties": {
+          "actorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ActorId",
+            "rid": "ri.AuditLedgerEntry.actorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "createdAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CreatedAt",
+            "rid": "ri.AuditLedgerEntry.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "egressPermitted": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "EgressPermitted",
+            "rid": "ri.AuditLedgerEntry.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "enforcementId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EnforcementId",
+            "rid": "ri.AuditLedgerEntry.enforcementId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "eventType": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EventType",
+            "rid": "ri.AuditLedgerEntry.eventType",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "executionMode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ExecutionMode",
+            "rid": "ri.AuditLedgerEntry.executionMode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "governanceStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "GovernanceStatus",
+            "rid": "ri.AuditLedgerEntry.governanceStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ledgerEntryId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "LedgerEntryId",
+            "rid": "ri.AuditLedgerEntry.ledgerEntryId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "occurredAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "OccurredAt",
+            "rid": "ri.AuditLedgerEntry.occurredAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "payloadHash": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "PayloadHash",
+            "rid": "ri.AuditLedgerEntry.payloadHash",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "updatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "UpdatedAt",
+            "rid": "ri.AuditLedgerEntry.updatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "validationDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ValidationDigest",
+            "rid": "ri.AuditLedgerEntry.validationDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.AuditLedgerEntry",
+        "status": "ACTIVE",
+        "titleProperty": "ledgerEntryId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "ComplianceObligation": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {
+        "DomainGovernedArtifact": {
+          "actionTypes": {},
+          "links": {},
+          "properties": {},
+          "propertiesV2": {}
+        }
+      },
+      "linkTypes": [
+        {
+          "apiName": "member",
+          "cardinality": "ONE",
+          "displayName": "member",
+          "foreignKeyPropertyApiName": "memberId",
+          "linkTypeRid": "ri.MemberOrganization.member-subject-to-obligations.ComplianceObligation",
+          "objectTypeApiName": "MemberOrganization",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "sourceRules",
+          "cardinality": "MANY",
+          "displayName": "sourceRules",
+          "linkTypeRid": "ri.ComplianceObligation.obligation-derived-from-rule.IndustryRule",
+          "objectTypeApiName": "IndustryRule",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "ComplianceObligation",
+        "datasources": [],
+        "description": "A specific obligation derived from an industry rule that a member organization must fulfill.",
+        "displayName": "Compliance Obligation",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "obligationId",
+        "properties": {
+          "createdAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CreatedAt",
+            "rid": "ri.ComplianceObligation.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "deadlineDays": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "DeadlineDays",
+            "rid": "ri.ComplianceObligation.deadlineDays",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "egressPermitted": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "EgressPermitted",
+            "rid": "ri.ComplianceObligation.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "executionMode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ExecutionMode",
+            "rid": "ri.ComplianceObligation.executionMode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "governanceStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "GovernanceStatus",
+            "rid": "ri.ComplianceObligation.governanceStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "isMandatory": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsMandatory",
+            "rid": "ri.ComplianceObligation.isMandatory",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "memberId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "MemberId",
+            "rid": "ri.ComplianceObligation.memberId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "obligationDescription": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ObligationDescription",
+            "rid": "ri.ComplianceObligation.obligationDescription",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "obligationId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ObligationId",
+            "rid": "ri.ComplianceObligation.obligationId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "penaltyAmountMclp": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "PenaltyAmountMclp",
+            "rid": "ri.ComplianceObligation.penaltyAmountMclp",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "updatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "UpdatedAt",
+            "rid": "ri.ComplianceObligation.updatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "validationDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ValidationDigest",
+            "rid": "ri.ComplianceObligation.validationDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.ComplianceObligation",
+        "status": "ACTIVE",
+        "titleProperty": "obligationId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "EnforcementRecord": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {
+        "DomainGovernedArtifact": {
+          "actionTypes": {},
+          "links": {},
+          "properties": {},
+          "propertiesV2": {}
+        }
+      },
+      "linkTypes": [
+        {
+          "apiName": "member",
+          "cardinality": "ONE",
+          "displayName": "member",
+          "foreignKeyPropertyApiName": "memberId",
+          "linkTypeRid": "ri.MemberOrganization.member-has-enforcement.EnforcementRecord",
+          "objectTypeApiName": "MemberOrganization",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "ledgerEntries",
+          "cardinality": "MANY",
+          "displayName": "ledgerEntries",
+          "linkTypeRid": "ri.EnforcementRecord.enforcement-logged-in-ledger.AuditLedgerEntry",
+          "objectTypeApiName": "AuditLedgerEntry",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "EnforcementRecord",
+        "datasources": [],
+        "description": "An audit-ledger entry documenting a compliance check, violation, or sanction against a member organization.",
+        "displayName": "Enforcement Record",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "enforcementId",
+        "properties": {
+          "createdAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CreatedAt",
+            "rid": "ri.EnforcementRecord.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "egressPermitted": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "EgressPermitted",
+            "rid": "ri.EnforcementRecord.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "enforcementId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EnforcementId",
+            "rid": "ri.EnforcementRecord.enforcementId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "executionMode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ExecutionMode",
+            "rid": "ri.EnforcementRecord.executionMode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "governanceStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "GovernanceStatus",
+            "rid": "ri.EnforcementRecord.governanceStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "isResolved": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsResolved",
+            "rid": "ri.EnforcementRecord.isResolved",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "memberId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "MemberId",
+            "rid": "ri.EnforcementRecord.memberId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "occurredAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "OccurredAt",
+            "rid": "ri.EnforcementRecord.occurredAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "resolvedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "ResolvedAt",
+            "rid": "ri.EnforcementRecord.resolvedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "sanctionLevel": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SanctionLevel",
+            "rid": "ri.EnforcementRecord.sanctionLevel",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "updatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "UpdatedAt",
+            "rid": "ri.EnforcementRecord.updatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "validationDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ValidationDigest",
+            "rid": "ri.EnforcementRecord.validationDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "violationType": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ViolationType",
+            "rid": "ri.EnforcementRecord.violationType",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.EnforcementRecord",
+        "status": "ACTIVE",
+        "titleProperty": "enforcementId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "IndustryRule": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {
+        "DomainGovernedArtifact": {
+          "actionTypes": {},
+          "links": {},
+          "properties": {},
+          "propertiesV2": {}
+        }
+      },
+      "linkTypes": [
+        {
+          "apiName": "sector",
+          "cardinality": "ONE",
+          "displayName": "sector",
+          "foreignKeyPropertyApiName": "sectorId",
+          "linkTypeRid": "ri.RegulatorySector.sector-contains-rules.IndustryRule",
+          "objectTypeApiName": "RegulatorySector",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "obligation",
+          "cardinality": "ONE",
+          "displayName": "obligation",
+          "foreignKeyPropertyApiName": "obligationId",
+          "linkTypeRid": "ri.ComplianceObligation.obligation-derived-from-rule.IndustryRule",
+          "objectTypeApiName": "ComplianceObligation",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "IndustryRule",
+        "datasources": [],
+        "description": "A self-regulatory rule or code of conduct published by SOFOFA governing member conduct within a specific industry sector.",
+        "displayName": "Industry Rule",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "ruleId",
+        "properties": {
+          "createdAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CreatedAt",
+            "rid": "ri.IndustryRule.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "effectiveDate": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "EffectiveDate",
+            "rid": "ri.IndustryRule.effectiveDate",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "egressPermitted": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "EgressPermitted",
+            "rid": "ri.IndustryRule.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "executionMode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ExecutionMode",
+            "rid": "ri.IndustryRule.executionMode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "governanceStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "GovernanceStatus",
+            "rid": "ri.IndustryRule.governanceStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "isActive": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsActive",
+            "rid": "ri.IndustryRule.isActive",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "obligationId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ObligationId",
+            "rid": "ri.IndustryRule.obligationId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "revisionCount": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "RevisionCount",
+            "rid": "ri.IndustryRule.revisionCount",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ruleCategory": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RuleCategory",
+            "rid": "ri.IndustryRule.ruleCategory",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ruleId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RuleId",
+            "rid": "ri.IndustryRule.ruleId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ruleTitle": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RuleTitle",
+            "rid": "ri.IndustryRule.ruleTitle",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "sectorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SectorId",
+            "rid": "ri.IndustryRule.sectorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "updatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "UpdatedAt",
+            "rid": "ri.IndustryRule.updatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "validationDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ValidationDigest",
+            "rid": "ri.IndustryRule.validationDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.IndustryRule",
+        "status": "ACTIVE",
+        "titleProperty": "ruleId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "MemberOrganization": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {
+        "DomainGovernedArtifact": {
+          "actionTypes": {},
+          "links": {},
+          "properties": {},
+          "propertiesV2": {}
+        }
+      },
+      "linkTypes": [
+        {
+          "apiName": "obligations",
+          "cardinality": "MANY",
+          "displayName": "obligations",
+          "linkTypeRid": "ri.MemberOrganization.member-subject-to-obligations.ComplianceObligation",
+          "objectTypeApiName": "ComplianceObligation",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "enforcementRecords",
+          "cardinality": "MANY",
+          "displayName": "enforcementRecords",
+          "linkTypeRid": "ri.MemberOrganization.member-has-enforcement.EnforcementRecord",
+          "objectTypeApiName": "EnforcementRecord",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "MemberOrganization",
+        "datasources": [],
+        "description": "A company or entity that holds membership in SOFOFA and is subject to its self-regulatory rules.",
+        "displayName": "Member Organization",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "memberId",
+        "properties": {
+          "annualRevenueMclp": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "AnnualRevenueMclp",
+            "rid": "ri.MemberOrganization.annualRevenueMclp",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "createdAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CreatedAt",
+            "rid": "ri.MemberOrganization.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "egressPermitted": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "EgressPermitted",
+            "rid": "ri.MemberOrganization.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "executionMode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ExecutionMode",
+            "rid": "ri.MemberOrganization.executionMode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "governanceStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "GovernanceStatus",
+            "rid": "ri.MemberOrganization.governanceStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "joinedDate": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "JoinedDate",
+            "rid": "ri.MemberOrganization.joinedDate",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "legalName": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "LegalName",
+            "rid": "ri.MemberOrganization.legalName",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "memberId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "MemberId",
+            "rid": "ri.MemberOrganization.memberId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "membershipTier": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "MembershipTier",
+            "rid": "ri.MemberOrganization.membershipTier",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "rutNumber": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RutNumber",
+            "rid": "ri.MemberOrganization.rutNumber",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "updatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "UpdatedAt",
+            "rid": "ri.MemberOrganization.updatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "validationDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ValidationDigest",
+            "rid": "ri.MemberOrganization.validationDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.MemberOrganization",
+        "status": "ACTIVE",
+        "titleProperty": "memberId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "RegulatorySector": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {
+        "DomainGovernedArtifact": {
+          "actionTypes": {},
+          "links": {},
+          "properties": {},
+          "propertiesV2": {}
+        }
+      },
+      "linkTypes": [
+        {
+          "apiName": "rules",
+          "cardinality": "MANY",
+          "displayName": "rules",
+          "linkTypeRid": "ri.RegulatorySector.sector-contains-rules.IndustryRule",
+          "objectTypeApiName": "IndustryRule",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "RegulatorySector",
+        "datasources": [],
+        "description": "A defined industry sector within SOFOFA's scope that groups related rules and member organizations.",
+        "displayName": "Regulatory Sector",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "sectorId",
+        "properties": {
+          "activeRuleCount": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "ActiveRuleCount",
+            "rid": "ri.RegulatorySector.activeRuleCount",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "createdAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CreatedAt",
+            "rid": "ri.RegulatorySector.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "egressPermitted": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "EgressPermitted",
+            "rid": "ri.RegulatorySector.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "executionMode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ExecutionMode",
+            "rid": "ri.RegulatorySector.executionMode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "governanceStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "GovernanceStatus",
+            "rid": "ri.RegulatorySector.governanceStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "isicCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "IsicCode",
+            "rid": "ri.RegulatorySector.isicCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "memberCount": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "MemberCount",
+            "rid": "ri.RegulatorySector.memberCount",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "sectorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SectorId",
+            "rid": "ri.RegulatorySector.sectorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "sectorName": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SectorName",
+            "rid": "ri.RegulatorySector.sectorName",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "updatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "UpdatedAt",
+            "rid": "ri.RegulatorySector.updatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "validationDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ValidationDigest",
+            "rid": "ri.RegulatorySector.validationDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.RegulatorySector",
+        "status": "ACTIVE",
+        "titleProperty": "sectorId"
+      },
+      "sharedPropertyTypeMapping": {}
+    }
+  },
+  "ontology": {
+    "apiName": "cloudItonamiAppItonamiCloudItonamiAssoc9411ChlSo",
+    "description": "Ontology for tracking Chilean industry-association self-regulatory rules, compliance obligations, and enforcement history for SOFOFA (Sociedad de Fomento Fabril) under ISIC 9411.",
+    "displayName": "SOFOFA Industry Self-Regulatory Rule Catalog",
+    "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-assoc-94-v1"
+  },
+  "queryTypes": {},
+  "sharedPropertyTypes": {
+    "egressPermitted": {
+      "apiName": "egressPermitted",
+      "dataType": {
+        "type": "boolean"
+      },
+      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
+      "displayName": "Egress Permitted",
+      "rid": "ri.spt.egressPermitted",
+      "typeClasses": []
+    },
+    "executionMode": {
+      "apiName": "executionMode",
+      "dataType": {
+        "type": "string"
+      },
+      "description": "Palantir OSDK governed execution mode.",
+      "displayName": "Execution Mode",
+      "rid": "ri.spt.executionMode",
+      "typeClasses": []
+    },
+    "governanceStatus": {
+      "apiName": "governanceStatus",
+      "dataType": {
+        "type": "string"
+      },
+      "description": "Fail-closed OSDK governance state.",
+      "displayName": "Governance Status",
+      "rid": "ri.spt.governanceStatus",
+      "typeClasses": []
+    },
+    "validationDigest": {
+      "apiName": "validationDigest",
+      "dataType": {
+        "type": "string"
+      },
+      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+      "displayName": "Validation Digest",
+      "rid": "ri.spt.validationDigest",
+      "typeClasses": []
+    }
+  },
+  "valueTypes": {}
+}

@@ -1,0 +1,122 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-assoc-9411-chl-sofofa
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.sofofaindustryrulecatalog.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-assoc-9411-chl-sofofa")
+  (:iri-base "https://itonami.cloud/ns/sofofa-industry-rule-catalog#")
+
+  (class :sofofa-industry-rule-catalog/IndustryRule
+    (:extends [:kotoba/Resource])
+    (:implements [:sofofa-industry-rule-catalog/DomainGovernedArtifact])
+    (:primary-key :sofofa-industry-rule-catalog/ruleId)
+    (:required [:sofofa-industry-rule-catalog/ruleId :sofofa-industry-rule-catalog/ruleTitle :sofofa-industry-rule-catalog/ruleCategory :sofofa-industry-rule-catalog/effectiveDate :sofofa-industry-rule-catalog/revisionCount :sofofa-industry-rule-catalog/isActive :sofofa-industry-rule-catalog/sectorId :sofofa-industry-rule-catalog/obligationId])
+    (:invariant "A RulePublicationFact must reference exactly one IndustryRule and produce exactly one AuditLedgerEntry.")
+    (:meaning "Represents the kotoba fact that a new industry rule has been formally published by SOFOFA."))
+
+  (class :sofofa-industry-rule-catalog/MemberOrganization
+    (:extends [:kotoba/Resource])
+    (:implements [:sofofa-industry-rule-catalog/DomainGovernedArtifact])
+    (:primary-key :sofofa-industry-rule-catalog/memberId)
+    (:required [:sofofa-industry-rule-catalog/memberId :sofofa-industry-rule-catalog/legalName :sofofa-industry-rule-catalog/rutNumber :sofofa-industry-rule-catalog/membershipTier :sofofa-industry-rule-catalog/joinedDate :sofofa-industry-rule-catalog/annualRevenueMclp])
+    (:invariant "A MemberEnrollmentFact must reference exactly one MemberOrganization and exactly one RegulatorySector.")
+    (:meaning "Represents the kotoba fact that an organization has been enrolled as a SOFOFA member."))
+
+  (class :sofofa-industry-rule-catalog/ComplianceObligation
+    (:extends [:kotoba/Resource])
+    (:implements [:sofofa-industry-rule-catalog/DomainGovernedArtifact])
+    (:primary-key :sofofa-industry-rule-catalog/obligationId)
+    (:required [:sofofa-industry-rule-catalog/obligationId :sofofa-industry-rule-catalog/obligationDescription :sofofa-industry-rule-catalog/deadlineDays :sofofa-industry-rule-catalog/penaltyAmountMclp :sofofa-industry-rule-catalog/isMandatory :sofofa-industry-rule-catalog/memberId])
+    (:invariant "An ObligationAssignmentFact must link one MemberOrganization, one ComplianceObligation, and one IndustryRule with no orphaned references.")
+    (:meaning "Represents the kotoba fact that a compliance obligation has been assigned to a member under a specific rule."))
+
+  (class :sofofa-industry-rule-catalog/EnforcementRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:sofofa-industry-rule-catalog/DomainGovernedArtifact])
+    (:primary-key :sofofa-industry-rule-catalog/enforcementId)
+    (:required [:sofofa-industry-rule-catalog/enforcementId :sofofa-industry-rule-catalog/violationType :sofofa-industry-rule-catalog/sanctionLevel :sofofa-industry-rule-catalog/occurredAt :sofofa-industry-rule-catalog/resolvedAt :sofofa-industry-rule-catalog/isResolved :sofofa-industry-rule-catalog/memberId])
+    (:invariant "A SanctionImpositionFact must reference exactly one EnforcementRecord and one MemberOrganization; sanctionLevel must be a valid enum value.")
+    (:meaning "Represents the kotoba fact that a sanction has been imposed on a member for a rule violation."))
+
+  (class :sofofa-industry-rule-catalog/AuditLedgerEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:sofofa-industry-rule-catalog/DomainGovernedArtifact])
+    (:primary-key :sofofa-industry-rule-catalog/ledgerEntryId)
+    (:required [:sofofa-industry-rule-catalog/ledgerEntryId :sofofa-industry-rule-catalog/eventType :sofofa-industry-rule-catalog/actorId :sofofa-industry-rule-catalog/occurredAt :sofofa-industry-rule-catalog/payloadHash :sofofa-industry-rule-catalog/enforcementId])
+    (:invariant "A LedgerAppendFact must have a monotonically increasing occurredAt timestamp and a non-empty payloadHash.")
+    (:meaning "Represents the kotoba fact that an immutable entry has been appended to the audit ledger."))
+
+  (class :sofofa-industry-rule-catalog/RegulatorySector
+    (:extends [:kotoba/Resource])
+    (:implements [:sofofa-industry-rule-catalog/DomainGovernedArtifact])
+    (:primary-key :sofofa-industry-rule-catalog/sectorId)
+    (:required [:sofofa-industry-rule-catalog/sectorId :sofofa-industry-rule-catalog/sectorName :sofofa-industry-rule-catalog/isicCode :sofofa-industry-rule-catalog/memberCount :sofofa-industry-rule-catalog/activeRuleCount])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A defined industry sector within SOFOFA's scope that groups related rules and member organizations."))
+
+  (relation :sofofa-industry-rule-catalog/sectorContainsRules
+    (:from :sofofa-industry-rule-catalog/RegulatorySector)
+    (:to :sofofa-industry-rule-catalog/IndustryRule)
+    (:foreign-key :sofofa-industry-rule-catalog/sectorId))
+
+  (relation :sofofa-industry-rule-catalog/memberSubjectToObligations
+    (:from :sofofa-industry-rule-catalog/MemberOrganization)
+    (:to :sofofa-industry-rule-catalog/ComplianceObligation)
+    (:foreign-key :sofofa-industry-rule-catalog/memberId))
+
+  (relation :sofofa-industry-rule-catalog/obligationDerivedFromRule
+    (:from :sofofa-industry-rule-catalog/ComplianceObligation)
+    (:to :sofofa-industry-rule-catalog/IndustryRule)
+    (:foreign-key :sofofa-industry-rule-catalog/obligationId))
+
+  (relation :sofofa-industry-rule-catalog/memberHasEnforcement
+    (:from :sofofa-industry-rule-catalog/MemberOrganization)
+    (:to :sofofa-industry-rule-catalog/EnforcementRecord)
+    (:foreign-key :sofofa-industry-rule-catalog/memberId))
+
+  (relation :sofofa-industry-rule-catalog/enforcementLoggedInLedger
+    (:from :sofofa-industry-rule-catalog/EnforcementRecord)
+    (:to :sofofa-industry-rule-catalog/AuditLedgerEntry)
+    (:foreign-key :sofofa-industry-rule-catalog/enforcementId))
+
+  (action :sofofa-industry-rule-catalog/publish-industry-rule
+    (:target :sofofa-industry-rule-catalog/IndustryRule)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Publishes a new self-regulatory rule into the SOFOFA catalog and creates an audit ledger entry."))
+
+  (action :sofofa-industry-rule-catalog/register-member-organization
+    (:target :sofofa-industry-rule-catalog/MemberOrganization)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Registers a new member organization in SOFOFA and links it to its regulatory sector."))
+
+  (action :sofofa-industry-rule-catalog/issue-compliance-obligation
+    (:target :sofofa-industry-rule-catalog/ComplianceObligation)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a compliance obligation derived from an existing industry rule and assigns it to a member."))
+
+  (action :sofofa-industry-rule-catalog/record-enforcement-action
+    (:target :sofofa-industry-rule-catalog/EnforcementRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Logs a compliance violation or sanction against a member organization and appends to the audit ledger."))
+
+  (action :sofofa-industry-rule-catalog/resolve-enforcement-action
+    (:target :sofofa-industry-rule-catalog/EnforcementRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Marks an enforcement record as resolved and records the resolution timestamp."))
+
+  (action :sofofa-industry-rule-catalog/update-sector-rule-count
+    (:target :sofofa-industry-rule-catalog/RegulatorySector)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Recalculates the active rule count for a regulatory sector after rule publication or retirement."))
+
+)
