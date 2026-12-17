@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { IndustryRule } from './IndustryRule.js';
+import type { Assoc9411ChlSofofaSchemeEntry } from './Assoc9411ChlSofofaSchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,31 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace RegulatorySector {
+export namespace Assoc9411ChlSofofaReceipt {
   export type PropertyKeys =
-    | 'activeRuleCount'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isicCode'
-    | 'memberCount'
-    | 'sectorId'
-    | 'sectorName'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly rules: IndustryRule.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<Assoc9411ChlSofofaSchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ActiveRuleCount'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly activeRuleCount: $PropType['integer'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -67,27 +70,39 @@ export namespace RegulatorySector {
     /**
      *   property status: active
      *
-     *   display name: 'IsicCode'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isicCode: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MemberCount'
+     *   display name: 'ReceiptId'
      */
-    readonly memberCount: $PropType['integer'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'SectorId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly sectorId: $PropType['string'];
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SectorName'
+     *   display name: 'RootCid'
      */
-    readonly sectorName: $PropType['string'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -100,38 +115,44 @@ export namespace RegulatorySector {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<RegulatorySector, RegulatorySector.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Assoc9411ChlSofofaReceipt, Assoc9411ChlSofofaReceipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof RegulatorySector.Props = keyof RegulatorySector.Props,
-  > = $Osdk.Instance<RegulatorySector, OPTIONS, K>;
+    K extends keyof Assoc9411ChlSofofaReceipt.Props = keyof Assoc9411ChlSofofaReceipt.Props,
+  > = $Osdk.Instance<Assoc9411ChlSofofaReceipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof RegulatorySector.Props = keyof RegulatorySector.Props,
+    K extends keyof Assoc9411ChlSofofaReceipt.Props = keyof Assoc9411ChlSofofaReceipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface RegulatorySector extends $ObjectTypeDefinition {
+export interface Assoc9411ChlSofofaReceipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'RegulatorySector';
-  primaryKeyApiName: 'sectorId';
+  apiName: 'Assoc9411ChlSofofaReceipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: RegulatorySector.ObjectSet;
-    props: RegulatorySector.Props;
-    linksType: RegulatorySector.Links;
-    strictProps: RegulatorySector.StrictProps;
-    requiredProps: 'sectorId';
-    apiName: 'RegulatorySector';
-    description: "A defined industry sector within SOFOFA's scope that groups related rules and member organizations.";
-    displayName: 'Regulatory Sector';
+    objectSet: Assoc9411ChlSofofaReceipt.ObjectSet;
+    props: Assoc9411ChlSofofaReceipt.Props;
+    linksType: Assoc9411ChlSofofaReceipt.Links;
+    strictProps: Assoc9411ChlSofofaReceipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Assoc9411ChlSofofaReceipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ASSOC-9411-CHL-SOFOFA.';
+    displayName: 'ASSOC-9411-CHL-SOFOFA Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -139,24 +160,24 @@ export interface RegulatorySector extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      rules: $ObjectMetadata.Link<IndustryRule, true>;
+      schemeEntry: $ObjectMetadata.Link<Assoc9411ChlSofofaSchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'sectorId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ActiveRuleCount'
+       *   display name: 'CanonicalTargetId'
        */
-      activeRuleCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -184,27 +205,39 @@ export interface RegulatorySector extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsicCode'
+       *   display name: 'OntologyVerificationState'
        */
-      isicCode: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MemberCount'
+       *   display name: 'ReceiptId'
        */
-      memberCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SectorId'
+       *   display name: 'RepositoryAnchorId'
        */
-      sectorId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SectorName'
+       *   display name: 'RootCid'
        */
-      sectorName: $PropertyDef<'string', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -217,22 +250,28 @@ export interface RegulatorySector extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.RegulatorySector';
+    rid: 'ri.Assoc9411ChlSofofaReceipt';
     status: 'ACTIVE';
-    titleProperty: 'sectorId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const RegulatorySector = {
+export const Assoc9411ChlSofofaReceipt = {
   type: 'object',
-  apiName: 'RegulatorySector',
+  apiName: 'Assoc9411ChlSofofaReceipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'sectorId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.RegulatorySector',
+    rid: 'ri.Assoc9411ChlSofofaReceipt',
   },
-} satisfies RegulatorySector & { internalDoNotUseMetadata: { rid: string } } as RegulatorySector;
+} satisfies Assoc9411ChlSofofaReceipt & { internalDoNotUseMetadata: { rid: string } } as Assoc9411ChlSofofaReceipt;

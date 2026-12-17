@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { MemberOrganization } from './MemberOrganization.js';
-import type { IndustryRule } from './IndustryRule.js';
+import type { Assoc9411ChlSofofaConceptNode } from './Assoc9411ChlSofofaConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,27 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace ComplianceObligation {
+export namespace Assoc9411ChlSofofaCrosswalkEdge {
   export type PropertyKeys =
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
-    | 'deadlineDays'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isMandatory'
-    | 'memberId'
-    | 'obligationDescription'
-    | 'obligationId'
-    | 'penaltyAmountMclp'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly member: $SingleLinkAccessor<MemberOrganization>;
-    readonly sourceRules: IndustryRule.ObjectSet;
+    readonly sourceConcept: $SingleLinkAccessor<Assoc9411ChlSofofaConceptNode>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -46,9 +58,9 @@ export namespace ComplianceObligation {
     /**
      *   property status: active
      *
-     *   display name: 'DeadlineDays'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly deadlineDays: $PropType['integer'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -70,33 +82,33 @@ export namespace ComplianceObligation {
     /**
      *   property status: active
      *
-     *   display name: 'IsMandatory'
+     *   display name: 'MappingRelation'
      */
-    readonly isMandatory: $PropType['boolean'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MemberId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly memberId: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ObligationDescription'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly obligationDescription: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ObligationId'
+     *   display name: 'TargetConceptCode'
      */
-    readonly obligationId: $PropType['string'];
+    readonly targetConceptCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PenaltyAmountMclp'
+     *   display name: 'TargetSchemeCode'
      */
-    readonly penaltyAmountMclp: $PropType['double'] | undefined;
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -112,35 +124,38 @@ export namespace ComplianceObligation {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<ComplianceObligation, ComplianceObligation.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<
+    Assoc9411ChlSofofaCrosswalkEdge,
+    Assoc9411ChlSofofaCrosswalkEdge.ObjectSet
+  > {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ComplianceObligation.Props = keyof ComplianceObligation.Props,
-  > = $Osdk.Instance<ComplianceObligation, OPTIONS, K>;
+    K extends keyof Assoc9411ChlSofofaCrosswalkEdge.Props = keyof Assoc9411ChlSofofaCrosswalkEdge.Props,
+  > = $Osdk.Instance<Assoc9411ChlSofofaCrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ComplianceObligation.Props = keyof ComplianceObligation.Props,
+    K extends keyof Assoc9411ChlSofofaCrosswalkEdge.Props = keyof Assoc9411ChlSofofaCrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface ComplianceObligation extends $ObjectTypeDefinition {
+export interface Assoc9411ChlSofofaCrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'ComplianceObligation';
-  primaryKeyApiName: 'obligationId';
+  apiName: 'Assoc9411ChlSofofaCrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: ComplianceObligation.ObjectSet;
-    props: ComplianceObligation.Props;
-    linksType: ComplianceObligation.Links;
-    strictProps: ComplianceObligation.StrictProps;
-    requiredProps: 'obligationId';
-    apiName: 'ComplianceObligation';
-    description: 'A specific obligation derived from an industry rule that a member organization must fulfill.';
-    displayName: 'Compliance Obligation';
+    objectSet: Assoc9411ChlSofofaCrosswalkEdge.ObjectSet;
+    props: Assoc9411ChlSofofaCrosswalkEdge.Props;
+    linksType: Assoc9411ChlSofofaCrosswalkEdge.Links;
+    strictProps: Assoc9411ChlSofofaCrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Assoc9411ChlSofofaCrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ASSOC-9411-CHL-SOFOFA concepts to external registries.';
+    displayName: 'ASSOC-9411-CHL-SOFOFA Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -148,19 +163,30 @@ export interface ComplianceObligation extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      member: $ObjectMetadata.Link<MemberOrganization, false>;
-      sourceRules: $ObjectMetadata.Link<IndustryRule, true>;
+      sourceConcept: $ObjectMetadata.Link<Assoc9411ChlSofofaConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'obligationId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -170,9 +196,9 @@ export interface ComplianceObligation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'DeadlineDays'
+       *   display name: 'CrosswalkEdgeId'
        */
-      deadlineDays: $PropertyDef<'integer', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -194,33 +220,33 @@ export interface ComplianceObligation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsMandatory'
+       *   display name: 'MappingRelation'
        */
-      isMandatory: $PropertyDef<'boolean', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MemberId'
+       *   display name: 'OntologyVerificationState'
        */
-      memberId: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ObligationDescription'
+       *   display name: 'RepositoryAnchorId'
        */
-      obligationDescription: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ObligationId'
+       *   display name: 'TargetConceptCode'
        */
-      obligationId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PenaltyAmountMclp'
+       *   display name: 'TargetSchemeCode'
        */
-      penaltyAmountMclp: $PropertyDef<'double', 'nullable', 'single'>;
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -234,21 +260,23 @@ export interface ComplianceObligation extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.ComplianceObligation';
+    rid: 'ri.Assoc9411ChlSofofaCrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'obligationId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const ComplianceObligation = {
+export const Assoc9411ChlSofofaCrosswalkEdge = {
   type: 'object',
-  apiName: 'ComplianceObligation',
+  apiName: 'Assoc9411ChlSofofaCrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'obligationId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.ComplianceObligation',
+    rid: 'ri.Assoc9411ChlSofofaCrosswalkEdge',
   },
-} satisfies ComplianceObligation & { internalDoNotUseMetadata: { rid: string } } as ComplianceObligation;
+} satisfies Assoc9411ChlSofofaCrosswalkEdge & {
+  internalDoNotUseMetadata: { rid: string };
+} as Assoc9411ChlSofofaCrosswalkEdge;
